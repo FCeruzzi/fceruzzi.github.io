@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https: http://localhost:8787 http://127.0.0.1:8787; connect-src 'self' https://fceruzzi-blog.fceruzzi.workers.dev http://localhost:8787 http://127.0.0.1:8787; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Editor — Blog — Francesco Ceruzzi</title>
+    <meta name="description" content="Blog editor">
+    <meta property="og:title" content="Editor — Blog — Francesco Ceruzzi">
+    <meta property="og:description" content="Blog editor">
+    <meta property="og:type" content="website">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/blog.css">
+</head>
+<body class="blog-body blog-body--admin">
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="../" class="nav-logo">
+                <span class="logo-bracket">{</span>
+                <span class="logo-name">FC</span>
+                <span class="logo-bracket">}</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="../#about" class="nav-link"><span class="nav-number">01.</span> <span data-i18n="nav.about">About</span></a></li>
+                <li><a href="../#experience" class="nav-link"><span class="nav-number">02.</span> <span data-i18n="nav.experience">Experience</span></a></li>
+                <li><a href="../#projects" class="nav-link"><span class="nav-number">03.</span> <span data-i18n="nav.projects">Projects</span></a></li>
+                <li><a href="../#skills" class="nav-link"><span class="nav-number">04.</span> <span data-i18n="nav.skills">Skills</span></a></li>
+                <li><a href="../#tools" class="nav-link"><span class="nav-number">05.</span> <span data-i18n="nav.tools">Tools</span></a></li>
+                <li><a href="../#certifications" class="nav-link"><span class="nav-number">06.</span> <span data-i18n="nav.certifications">Certifications</span></a></li>
+                <li><a href="../#education" class="nav-link"><span class="nav-number">07.</span> <span data-i18n="nav.education">Education</span></a></li>
+                <li><a href="../#contact" class="nav-link"><span class="nav-number">08.</span> <span data-i18n="nav.contact">Contact</span></a></li>
+                <li class="nav-resume-item"><a href="../res/cv.pdf" class="nav-link nav-resume" target="_blank" rel="noopener noreferrer" data-i18n="nav.resume">Resume</a></li>
+                <li class="nav-lang-switcher">
+                    <button class="lang-btn active" data-lang="en" aria-label="English">EN</button>
+                    <button class="lang-btn" data-lang="it" aria-label="Italiano">IT</button>
+                    <button class="lang-btn" data-lang="fr" aria-label="Français">FR</button>
+                    <button class="lang-btn" data-lang="de" aria-label="Deutsch">DE</button>
+                </li>
+                <li class="nav-blog-item"><a href="./" class="nav-blog active" aria-current="page"><svg class="nav-blog-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg><span data-i18n="nav.blog">Blog</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="blog-page" id="main">
+        <div class="blog-wrap">
+        <header class="blog-masthead">
+            <p class="blog-kicker"><span class="syntax-comment" data-i18n="blog.subtitle">// research notes, write-ups and secure coding</span></p>
+            <div class="blog-logo"><a href="index.html" aria-label="Blog"><span class="logo-brace">{</span>blog<span class="logo-brace">}</span></a></div>
+            <nav class="blog-nav" aria-label="Blog">
+                <ul>
+                    <li><a href="index.html" data-blog-nav="latest" data-i18n="blog.nav.latest">latest</a></li>
+                    <li><a href="archive.html" data-blog-nav="archive" data-i18n="blog.nav.archive">archive</a></li>
+                    <li><a href="#" data-feed-link data-i18n="blog.nav.rss">rss</a></li>
+                    <li class="blog-search">
+                        <form action="archive.html" method="get" role="search">
+                            <input type="search" name="q" id="adminSearch" maxlength="100" placeholder="search…" data-i18n-placeholder="blog.search.placeholder" aria-label="Search posts">
+                            <button type="submit" data-i18n="blog.search.button">search</button>
+                        </form>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+            <div class="admin-head">
+                <h1 class="page-title">editor</h1>
+                <div class="admin-head-right">
+                    <span id="adminStatus" class="admin-status">●</span>
+                    <button type="button" id="passwordBtn" class="btn-mini" hidden>password</button>
+                    <button type="button" id="auditBtn" class="btn-mini" hidden>log</button>
+                    <button type="button" id="logoutBtn" class="btn-mini" hidden>log out</button>
+                </div>
+            </div>
+            <div id="adminBanner" class="admin-banner" role="status" hidden></div>
+
+            <section id="loginView" class="admin-card admin-login" hidden>
+                <form id="loginForm" autocomplete="on">
+                    <label for="loginUsername" class="admin-label"><span class="syntax-keyword">const</span> <span class="syntax-variable">username</span> =</label>
+                    <input type="text" id="loginUsername" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="150">
+                    <label for="loginPassword" class="admin-label"><span class="syntax-keyword">const</span> <span class="syntax-variable">password</span> =</label>
+                    <input type="password" id="loginPassword" name="password" autocomplete="current-password" required maxlength="1024">
+                    <button type="submit" id="loginSubmit" class="btn btn-primary">log in</button>
+                    <p id="loginError" class="admin-error" role="alert"></p>
+                </form>
+            </section>
+
+            <section id="setupView" class="admin-card admin-login" hidden>
+                <form id="setupForm" novalidate>
+                    <p class="admin-intro"><span class="syntax-comment">// first access: replace the temporary password</span></p>
+                    <input type="text" name="username" autocomplete="username" data-username hidden>
+                    <label for="setupNew" class="admin-label"><span class="syntax-keyword">const</span> <span class="syntax-variable">newPassword</span> =</label>
+                    <input type="password" id="setupNew" name="newPassword" autocomplete="new-password" maxlength="1025" required>
+                    <ul class="field-errors" data-errors-for="newPassword"></ul>
+                    <label for="setupConfirm" class="admin-label"><span class="syntax-keyword">const</span> <span class="syntax-variable">confirmPassword</span> =</label>
+                    <input type="password" id="setupConfirm" name="confirmPassword" autocomplete="new-password" maxlength="1025" required>
+                    <ul class="field-errors" data-errors-for="confirmPassword"></ul>
+                    <p class="admin-hint">At least 12 characters. Not a common password, not only digits, not similar to the username.</p>
+                    <div class="admin-form-actions">
+                        <button type="submit" id="setupSubmit" class="btn btn-primary">set password</button>
+                        <button type="button" id="setupLogout" class="btn-mini">log out</button>
+                    </div>
+                    <p id="setupError" class="admin-error" role="alert"></p>
+                </form>
+            </section>
+
+            <section id="passwordView" class="admin-card admin-login" hidden>
+                <form id="passwordForm" novalidate>
+                    <p class="admin-intro"><span class="syntax-comment">// change password: your other sessions will be closed</span></p>
+                    <input type="text" name="username" autocomplete="username" data-username hidden>
+                    <label for="pwCurrent" class="admin-label"><span class="syntax-keyword">const</span> <span class="syntax-variable">currentPassword</span> =</label>
+                    <input type="password" id="pwCurrent" name="currentPassword" autocomplete="current-password" maxlength="1024" required>
+                    <ul class="field-errors" data-errors-for="currentPassword"></ul>
+                    <label for="pwNew" class="admin-label"><span class="syntax-keyword">const</span> <span class="syntax-variable">newPassword</span> =</label>
+                    <input type="password" id="pwNew" name="newPassword" autocomplete="new-password" maxlength="1025" required>
+                    <ul class="field-errors" data-errors-for="newPassword"></ul>
+                    <label for="pwConfirm" class="admin-label"><span class="syntax-keyword">const</span> <span class="syntax-variable">confirmPassword</span> =</label>
+                    <input type="password" id="pwConfirm" name="confirmPassword" autocomplete="new-password" maxlength="1025" required>
+                    <ul class="field-errors" data-errors-for="confirmPassword"></ul>
+                    <p class="admin-hint">At least 12 characters. Not a common password, not only digits, not similar to the username.</p>
+                    <div class="admin-form-actions">
+                        <button type="submit" id="passwordSubmit" class="btn btn-primary">update password</button>
+                        <button type="button" id="passwordCancel" class="btn-mini">cancel</button>
+                    </div>
+                    <p id="passwordError" class="admin-error" role="alert"></p>
+                </form>
+            </section>
+
+            <section id="auditView" hidden>
+                <div class="admin-toolbar">
+                    <button type="button" id="auditBack" class="btn-mini">← posts</button>
+                    <span class="admin-sub">// logins and account changes, last 100 events (kept 180 days)</span>
+                </div>
+                <div id="auditList" class="admin-list"></div>
+            </section>
+
+            <section id="listView" hidden>
+                <div class="admin-toolbar">
+                    <button type="button" id="newPostBtn" class="btn btn-primary">+ new post</button>
+                    <label class="btn btn-outline admin-file">import .md<input type="file" id="importInput" accept=".md,.markdown,text/markdown,text/plain"></label>
+                </div>
+                <div id="postList" class="admin-list"></div>
+            </section>
+
+            <section id="editorView" hidden>
+                <div class="admin-toolbar admin-toolbar--editor">
+                    <button type="button" id="backToList" class="btn-mini">← posts</button>
+                    <span id="saveState" class="save-state" role="status"></span>
+                    <span class="admin-spacer"></span>
+                    <button type="button" id="viewBtn" class="btn-mini" hidden>view ↗</button>
+                    <label class="btn-mini admin-file" title="Import a .md file into the version of its language">import .md<input type="file" id="editorImportInput" accept=".md,.markdown,text/markdown,text/plain"></label>
+                    <button type="button" id="exportBtn" class="btn-mini" title="Export the version you are looking at">export .md</button>
+                    <button type="button" id="deleteBtn" class="btn-mini btn-danger" hidden>delete</button>
+                    <button type="submit" form="postForm" id="saveBtn" class="btn btn-primary">save</button>
+                </div>
+                <div id="draftRestore" class="admin-banner is-info" hidden>
+                    <span id="draftRestoreText"></span>
+                    <button type="button" id="draftRestoreBtn" class="btn-mini">restore</button>
+                    <button type="button" id="draftDiscardBtn" class="btn-mini">discard</button>
+                </div>
+                <form id="postForm" class="admin-form" novalidate>
+                    <div class="form-grid">
+                        <label class="field"><span>main language</span>
+                            <select id="fLang"><option value="en">English</option><option value="it">Italiano</option><option value="fr">Français</option><option value="de">Deutsch</option></select>
+                        </label>
+                        <label class="field"><span>slug <small><input type="checkbox" id="fSlugAuto"> auto</small></span><input type="text" id="fSlug" maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*" spellcheck="false"></label>
+                        <div class="field">
+                            <label for="fDate"><span>publish date</span></label>
+                            <input type="datetime-local" id="fDate" aria-describedby="dateHint">
+                            <p id="dateHint" class="date-hint"></p>
+                        </div>
+                        <label class="field"><span>author</span><input type="text" id="fAuthor" maxlength="100"></label>
+                        <label class="field field--wide"><span>tags <small>(comma separated, max 10)</small></span><input type="text" id="fTags" placeholder="web, xss, java" spellcheck="false"></label>
+                        <div class="field field--wide cover-field">
+                            <label for="fCover"><span>cover image <small>(optional, /media/... or https://)</small></span></label>
+                            <div class="cover-row">
+                                <input type="text" id="fCover" maxlength="500" spellcheck="false">
+                                <label class="btn-mini admin-file">upload<input type="file" id="coverUploadInput" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></label>
+                            </div>
+                            <div id="coverPreview" class="cover-preview"></div>
+                        </div>
+                        <fieldset class="field status-field">
+                            <legend>status</legend>
+                            <label><input type="radio" name="status" value="draft" checked> draft</label>
+                            <label><input type="radio" name="status" value="published"> published</label>
+                        </fieldset>
+                    </div>
+
+                    <section class="versions" aria-label="Language versions">
+                        <div class="versions-head">
+                            <div id="langTabs" class="lang-tabs" role="tablist" aria-label="Language versions">
+                                <button type="button" role="tab" class="lang-tab" data-lang="en" aria-controls="versionFields">EN</button>
+                                <button type="button" role="tab" class="lang-tab" data-lang="it" aria-controls="versionFields">IT</button>
+                                <button type="button" role="tab" class="lang-tab" data-lang="fr" aria-controls="versionFields">FR</button>
+                                <button type="button" role="tab" class="lang-tab" data-lang="de" aria-controls="versionFields">DE</button>
+                            </div>
+                            <button type="button" id="removeVersionBtn" class="btn-mini btn-danger" hidden>remove this version</button>
+                        </div>
+                        <p id="versionHint" class="admin-hint version-hint"></p>
+                        <div id="versionFields" role="tabpanel">
+                            <div class="form-grid">
+                                <label class="field field--wide"><span>title</span><input type="text" id="fTitle" maxlength="200"></label>
+                                <label class="field field--wide"><span>summary <small id="summaryCount">0/500</small></span><textarea id="fSummary" rows="2" maxlength="500"></textarea></label>
+                                <label class="field field--wide"><span>cover alt text <small>(describes the cover image in this language)</small></span><input type="text" id="fCoverAlt" maxlength="200"></label>
+                            </div>
+
+                            <div class="editor-tabs" role="tablist">
+                                <button type="button" id="tabWrite" class="active">write</button>
+                                <button type="button" id="tabPreview">preview</button>
+                            </div>
+                            <div id="editorSplit" class="editor-split">
+                                <div class="editor-pane">
+                                    <div id="mdToolbar" class="md-toolbar" role="toolbar" aria-label="Markdown">
+                                        <button type="button" data-md="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+                                        <button type="button" data-md="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+                                        <button type="button" data-md="h2" title="Heading 2">H2</button>
+                                        <button type="button" data-md="h3" title="Heading 3">H3</button>
+                                        <button type="button" data-md="link" title="Link">link</button>
+                                        <button type="button" data-md="quote" title="Quote">&gt;</button>
+                                        <button type="button" data-md="code" title="Inline code">`c`</button>
+                                        <button type="button" data-md="codeblock" title="Code block">```</button>
+                                        <button type="button" data-md="ul" title="Bulleted list">• list</button>
+                                        <button type="button" data-md="ol" title="Numbered list">1. list</button>
+                                        <button type="button" data-md="table" title="Table">table</button>
+                                        <button type="button" data-md="footnote" title="Footnote">[^1]</button>
+                                        <button type="button" data-md="more" title="End of the feed excerpt">more</button>
+                                        <button type="button" data-md="image" title="Upload image (or drag &amp; drop / paste)">image ↑</button>
+                                    </div>
+                                    <textarea id="fContent" class="md-input" spellcheck="true" placeholder="Write Markdown here. Drag &amp; drop or paste images. Use the 'more' button to choose where the feed excerpt ends."></textarea>
+                                    <input type="file" id="imageUploadInput" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" multiple hidden>
+                                    <p id="editorStats" class="editor-stats"></p>
+                                </div>
+                                <div id="previewPane" class="preview-pane" aria-label="Preview"></div>
+                            </div>
+                        </div>
+                    </section>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="social-links">
+                <a href="https://github.com/FCeruzzi" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/francesco-ceruzzi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                </a>
+                <a href="mailto:francescoceruzzi@gmail.com" aria-label="Email">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </a>
+            </div>
+            <p class="footer-text">
+                <span class="syntax-comment" data-i18n="footer.text">// by Francesco Ceruzzi</span>
+            </p>
+        </div>
+    </footer>
+
+    <script src="../js/i18n.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/vendor/marked.umd.js"></script>
+    <script src="../js/vendor/purify.min.js"></script>
+    <script src="../js/vendor/highlight.min.js"></script>
+    <script src="../js/vendor/hljs-languages/powershell.min.js"></script>
+    <script src="../js/vendor/hljs-languages/dockerfile.min.js"></script>
+    <script src="../js/vendor/hljs-languages/http.min.js"></script>
+    <script src="../js/vendor/hljs-languages/x86asm.min.js"></script>
+    <script type="module" src="../js/blog-admin.js"></script>
+</body>
+</html>
