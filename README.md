@@ -73,10 +73,13 @@ At Sogei I perform:
 ### 🎓 [Secure Code Academy](https://github.com/FCeruzzi/secure-code-academy) · [Live](https://fceruzzi.github.io/secure-code-academy/)
 E-learning platform on **secure coding**: micro-courses with interactive theory, quizzes and **live tournaments** with a real-time leaderboard. Static site on GitHub Pages (Eleventy, Alpine.js) backed by a **Cloudflare Worker** API with D1 and Durable Objects.
 
-### 🔓 [XSS Lab](https://github.com/FCeruzzi/xss-lab)
+### 🧪 [Advanced Injection Lab](https://github.com/FCeruzzi/lab-injection-avanzata)
+Modular educational lab on **advanced Injection** vulnerabilities in Java: 10 modules (stacked queries, MongoDB, HQL, SpEL, HTML, OS command, blind XXE, path traversal, CSV formula), each with a vulnerable app, its **remediation** and black-box tests, built with Spring Boot.
+
+### 🔓 [XSS Lab](https://github.com/FCeruzzi/lab-xss)
 Educational vulnerable lab for testing and understanding **Cross-Site Scripting** vulnerabilities in Java. Implements 5 types of XSS attacks (vulnerable + secure versions) with Spring Boot & Thymeleaf.
 
-### 💉 [SQL Injection Lab](https://github.com/FCeruzzi/sql-injection-lab)
+### 💉 [SQL Injection Lab](https://github.com/FCeruzzi/lab-sql-injection)
 Comprehensive vulnerable lab covering **7 types of SQL Injection** attacks in Java, built with Spring Boot & JDBC for educational purposes.
 
 ### 🤖 [SciRoc Challenge 2021 — Winner](https://github.com/FCeruzzi/SciRocChallenge)

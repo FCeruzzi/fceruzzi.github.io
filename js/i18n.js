@@ -87,6 +87,8 @@ const translations = {
         'proj.6.desc': 'Master\'s thesis project on pixel-wise segmentation of workpiece images for automotive applications. Uses SegNet deep learning architecture for semantic segmentation, with custom tools for point cloud generation from segmented images.',
         'proj.7.title': 'Secure Code Academy',
         'proj.7.desc': 'E-learning platform on secure coding: micro-courses with interactive theory, quizzes with four question types and live tournaments joined via link, with a real-time leaderboard. Static site on GitHub Pages backed by a Cloudflare Worker API with D1 and Durable Objects.',
+        'proj.8.title': 'Advanced Injection Lab',
+        'proj.8.desc': 'Modular educational lab on advanced Injection vulnerabilities in Java applications. Ten modules, from stacked queries and MongoDB, HQL, SpEL and HTML injection to OS command injection, blind XXE, path traversal and CSV formula injection, each with a vulnerable app, its remediated version and black-box tests, built with Spring Boot.',
 
         // Skills
         'skills.title': 'Skills',
@@ -281,6 +283,8 @@ const translations = {
         'proj.6.desc': 'Progetto di tesi magistrale sulla segmentazione pixel-wise di immagini di componenti industriali per applicazioni automotive. Utilizza l\'architettura deep learning SegNet per la segmentazione semantica, con strumenti personalizzati per la generazione di nuvole di punti da immagini segmentate.',
         'proj.7.title': 'Secure Code Academy',
         'proj.7.desc': 'Piattaforma di e-learning sulla scrittura di codice sicuro: microcorsi con teoria interattiva, quiz con quattro tipi di domanda e tornei live a cui ci si unisce tramite link, con classifica in diretta. Sito statico su GitHub Pages con API su Cloudflare Worker, D1 e Durable Objects.',
+        'proj.8.title': 'Advanced Injection Lab',
+        'proj.8.desc': 'Laboratorio didattico modulare sulle vulnerabilità di tipo Injection avanzate nelle applicazioni Java. Dieci moduli, dalle stacked queries e dalle injection su MongoDB, HQL, SpEL e HTML fino a OS command injection, blind XXE, path traversal e CSV formula injection, ognuno con l\'applicazione vulnerabile, la versione corretta e i test black-box, realizzati con Spring Boot.',
 
         // Skills
         'skills.title': 'Competenze',
@@ -475,6 +479,8 @@ const translations = {
         'proj.6.desc': 'Projet de thèse de master sur la segmentation pixel par pixel d\'images de pièces usinées pour applications automobiles. Utilise l\'architecture deep learning SegNet pour la segmentation sémantique, avec des outils personnalisés pour la génération de nuages de points à partir d\'images segmentées.',
         'proj.7.title': 'Secure Code Academy',
         'proj.7.desc': 'Plateforme d\'e-learning sur l\'écriture de code sécurisé : micro-cours avec théorie interactive, quiz avec quatre types de questions et tournois en direct rejoints via un lien, avec classement en temps réel. Site statique sur GitHub Pages avec une API Cloudflare Worker, D1 et Durable Objects.',
+        'proj.8.title': 'Advanced Injection Lab',
+        'proj.8.desc': 'Laboratoire éducatif modulaire sur les vulnérabilités d\'injection avancées dans les applications Java. Dix modules, des stacked queries et des injections MongoDB, HQL, SpEL et HTML jusqu\'à l\'OS command injection, la blind XXE, le path traversal et la CSV formula injection, chacun avec l\'application vulnérable, sa version corrigée et des tests black-box, réalisés avec Spring Boot.',
 
         // Skills
         'skills.title': 'Compétences',
@@ -669,6 +675,8 @@ const translations = {
         'proj.6.desc': 'Masterarbeit über die pixelweise Segmentierung von Werkstückbildern für Automobilanwendungen. Verwendet die SegNet Deep-Learning-Architektur für semantische Segmentierung, mit benutzerdefinierten Tools zur Erzeugung von Punktwolken aus segmentierten Bildern.',
         'proj.7.title': 'Secure Code Academy',
         'proj.7.desc': 'E-Learning-Plattform für sicheres Programmieren: Mikrokurse mit interaktiver Theorie, Quizze mit vier Fragetypen und Live-Turniere, denen man per Link beitritt, mit Echtzeit-Rangliste. Statische Website auf GitHub Pages mit einer Cloudflare-Worker-API, D1 und Durable Objects.',
+        'proj.8.title': 'Advanced Injection Lab',
+        'proj.8.desc': 'Modulares Lernlabor zu fortgeschrittenen Injection-Schwachstellen in Java-Anwendungen. Zehn Module, von Stacked Queries sowie MongoDB-, HQL-, SpEL- und HTML-Injection bis zu OS Command Injection, Blind XXE, Path Traversal und CSV Formula Injection, jeweils mit verwundbarer Anwendung, korrigierter Version und Black-Box-Tests, umgesetzt mit Spring Boot.',
 
         // Skills
         'skills.title': 'Fähigkeiten',
